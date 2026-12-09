@@ -1,0 +1,34 @@
+public class Dec09{
+    public static void main(String[] args) {
+        String s = "fool3e7bar";
+        String sub = "leet";
+        char[][] mappings = new char[][]{{'e', '3'}, {'t', '7'}, {'t', '8'}};
+        System.out.println(matchReplacement(s, sub, mappings));
+    }
+    public static boolean matchReplacement(String s, String sub, char[][] mappings) {
+        boolean[][] canReplace = new boolean[128][128];
+        for (char[] map : mappings) {
+            canReplace[map[0]][map[1]] = true;
+        }
+
+        int n = s.length();
+        int m = sub.length();
+        for (int i = 0; i <= n - m; i++) {
+            boolean match = true;
+            for (int j = 0; j < m; j++) {
+                char subChar = sub.charAt(j);
+                char sChar = s.charAt(i + j);
+
+                if (subChar != sChar && !canReplace[subChar][sChar]) {
+                    match = false;
+                    break;
+                }
+            }
+            if (match) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
